@@ -13,6 +13,12 @@ This repository houses the `@wfs-ts` packages: typed documents, requests and fil
 
 A package that does nothing yet is `private`. The change that implements it removes that.
 
+## Working Rules
+
+- **Ask Before What Cannot Be Taken Back:** Merging into `main`, a pull request, a release and publishing to npm need the approval of the maintainer, each time. The repository is public, and a push to `main` also publishes the documentation. Pushing any other branch also makes it public.
+- **Open Work Is in the Issues** of this repository. `PLAN.md` has the decisions and their reasons: do not open one again without a new fact.
+- **Keep Personal Details Out of Requests:** What asks a server, such as `npm run check:live`, sends a general name as its user agent, and never an email address or a name of a person.
+
 ## Tech Stack & Tooling
 
 - **Language:** TypeScript (strict mode enabled)
