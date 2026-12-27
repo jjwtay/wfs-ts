@@ -4,7 +4,9 @@
 
 This repository houses the `@wfs-ts` packages: typed documents, requests and filters for the OGC Web Feature Service (WFS). It is the layer that a client is built on, not a client. [PLAN.md](PLAN.md) has the scope, the packages, the order and the open decisions. Read it first.
 
-- **`@wfs-ts/wfs20`** (`packages/wfs20`): types for WFS 2.0 and FES 2.0. Generated, types only. Nothing yet.
+- **`@wfs-ts/wfs20`** (`packages/wfs20`): types for WFS 2.0 and FES 2.0. Generated, types only.
+- **`@wfs-ts/parser`** (`packages/parser`): parses capabilities, stored queries, exceptions and the counts of an answer. Generated core, hand-written API.
+- **`@wfs-ts/request`** (`packages/request`): builds the URLs of requests, and finds the next page. Hand-written.
 
 A package that does nothing yet is `private`. The change that implements it removes that.
 
@@ -15,12 +17,13 @@ A package that does nothing yet is `private`. The change that implements it remo
 - **Formatter:** `oxfmt`
 - **Test Runner:** Vitest, with type-level tests
 - **Bundler / Compiler:** `tsc` (per-package `tsconfig.build.json`)
+- **Code Generation:** `@xmlez/xsd-codegen` (types) and `@xmlez/xml-docs` (parsers), run by `npm run generate`
 
 ## Repository Structure
 
 - **All Packages in `packages/*`:** Do not place source packages at the repository root. Each has `src/index.ts`, which only re-exports, `src/internal/` and `tests/`. A new one is added to `tsconfig.build.json` and to the README.
 - **Small Files:** Each file holds a single idea or feature, or a small group of related ones.
-- **Generated Code:** Everything under `packages/*/src/generated/` is generated from schemas and committed. Never edit it by hand.
+- **Generated Code:** Everything under `packages/*/src/generated/` is generated from schemas and committed. Never edit it by hand. `schemas/` has unmodified copies of those of the OGC; those of the W3C are downloaded and checked against a hash. A warning of the generator stops it, unless it is in `knownWarnings` with a reason.
 - **No Circular Dependencies:** Neither within a package nor between packages.
 
 ## WFS Conventions
@@ -28,6 +31,8 @@ A package that does nothing yet is `private`. The change that implements it remo
 - **Features Belong to `gml-ts`:** `@gml-ts/parser` reads them and `@gml-ts/geojson` converts them. Nothing here has a reader of geometries of its own.
 - **Never Guess the Axis Order:** Boxes are taken as west, south, east and north. The system of coordinates decides the order in the request, from `@wms-ts/epsg`; one that it does not know needs an explicit order.
 - **The Property Comes First** in every operator that is built, and the geometry or the value second. The generated types do not keep the order of the two, and for `Within` and `Contains` it changes the meaning.
+- **Never Follow the Link to the Next Page:** Servers leave it out, give it after the last page, or break it. Go by the counts.
+- **Check With Real Servers:** `npm run check:live` asks servers of four makers. It is not a part of `npm run check`.
 - **The Document Is Faithful, and Reading Is Tolerant:** What cannot be read is left out and reported, never lost silently.
 - **No Fetching and No Map Libraries.** Requests are returned as URLs, and as text for those that are sent as XML.
 - **Fixtures:** Add a document of a real server only when its license allows redistribution, with that license beside it. Otherwise write one.

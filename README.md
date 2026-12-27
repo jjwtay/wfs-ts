@@ -2,7 +2,30 @@
 
 Typed libraries for the OGC Web Feature Service (WFS): capabilities, requests, filters and answers. A sibling of [wms-ts](https://github.com/jjwtay/wms-ts) and [gml-ts](https://github.com/jjwtay/gml-ts).
 
-Nothing is implemented yet. The [plan](PLAN.md) has the scope, the packages and the order.
+Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
+
+| Package                               | What it is                                                                  |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| [`@wfs-ts/request`](packages/request) | Builds the URLs of requests                                                 |
+| [`@wfs-ts/parser`](packages/parser)   | Parses capabilities, stored queries, exceptions and the counts of an answer |
+| [`@wfs-ts/wfs20`](packages/wfs20)     | Types for WFS 2.0 and FES 2.0                                               |
+
+```ts
+import { toGeoJson } from "@gml-ts/geojson";
+import { parseGml } from "@gml-ts/parser";
+import { parseResultInfo } from "@wfs-ts/parser";
+import { getFeatureUrl } from "@wfs-ts/request";
+import { domParserAdapter } from "@xmlez/adapter-domparser";
+
+const url = getFeatureUrl("https://example.com/wfs", {
+  typeName: "ex:roads",
+  srsName: "urn:ogc:def:crs:EPSG::4326",
+  bbox: [3, 50, 7, 54],
+});
+const xml = await (await fetch(url)).text();
+const { matched } = parseResultInfo(xml, domParserAdapter);
+const { features } = toGeoJson(parseGml(xml, domParserAdapter));
+```
 
 ## Development
 
@@ -10,11 +33,13 @@ Needs Node.js 24.
 
 ```sh
 npm install
-npm run check  # formatting, lint, types, tests and build
+npm run generate    # types from the schemas, then the parser from the types
+npm run check       # generated code, formatting, lint, types, tests and build
+npm run check:live  # asks public servers
 ```
 
 [AGENTS.md](AGENTS.md) has the conventions. Releases are versioned with [changesets](https://github.com/changesets/changesets).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The XML Schemas in `schemas/` are of the Open Geospatial Consortium and keep their own terms.

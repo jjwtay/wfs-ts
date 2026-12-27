@@ -57,7 +57,9 @@ On December 27, 2026, with `xmlez` 0.19, `@gml-ts/parser` 0.9.2, and three live 
 - **The status of an error differs:** 400 from MapServer and 500 from GeoServer. The document tells what is wrong.
 - **`@gml-ts/parser` reads their features.** It does not give `numberMatched`, `numberReturned`, `next` and `previous`, so `parser` has a function for these.
 - **`numberMatched` can be `unknown`,** which it was in all answers with features from MapServer.
-- **The link to the next page can be missing.** GeoServer sent 2 of 4 features without `next`, and MapServer had it in every such answer. So the next page has to be worked out from the counts too.
+- **The link to the next page cannot be relied on.** GeoServer left it out after 2 of 4 features, and gave it with the last 2; MapServer left it out in a sorted answer; and in that of ArcGIS Server every `&` was `%26`. So `nextStartIndex` goes by the counts, and by the link only when the server does not count.
+- **GeoServer refuses `startIndex`, also 0,** for data without a primary key, unless there is a `sortBy`. It makes up the identifiers of such features, and does not find them again.
+- **The capabilities of six servers are read with nothing reported:** also of ArcGIS Server, deegree and the GeoMet of Canada. They are not fixtures, since their licenses were not looked into; `check:live` asks for them.
 - **Ask for `EPSG:4326` to get GeoJSON.** The data was in EPSG:28992 and EPSG:3857, which `@gml-ts/geojson` refuses without a function that reprojects. With `srsName=urn:ogc:def:crs:EPSG::4326` the servers did that, and the features became GeoJSON with nothing else.
 - **`outputFormat=application/json` is not always GeoJSON as in RFC 7946:** without `srsName`, GeoServer gave the coordinates in EPSG:3857.
 - **The order of axes matters.** At PDOK, a box with latitude first found features, and the same box with longitude first found none, without an error.
@@ -65,7 +67,7 @@ On December 27, 2026, with `xmlez` 0.19, `@gml-ts/parser` 0.9.2, and three live 
 
 ## Order
 
-1. **Types, parser and request, 0.1.0:** `wfs20`, `parser` and `request`.
+1. **Types, parser and request, 0.1.0** (done, not released)**:** `wfs20`, `parser` and `request`.
    - Done when the capabilities of the three servers are read with nothing reported that the schema has, and written back to a document that reads the same; and when the URLs that are built find features on each of them.
 2. **Filters, 0.2.0:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
    - Done when each kind of operator that a server lists is accepted by it.
@@ -80,6 +82,7 @@ Nothing is released until all of the new libraries are done.
 Made on December 27, 2026:
 
 - **No change to `xmlez` is needed** for WFS 2.0; see above.
+- **GetFeature as XML to send with POST comes with the filters,** which are what makes a URL too long.
 - **`@wms-ts/epsg` has the order of axes.** It has no dependencies, and a second table would only differ from it in time.
 
 Open:
