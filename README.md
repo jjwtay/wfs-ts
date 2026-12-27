@@ -37,7 +37,7 @@ Needs Node.js 24.
 ```sh
 npm install
 npm run generate    # types from the schemas, then the parser from the types
-npm run check       # generated code, formatting, lint, types, tests and build
+npm run check       # generated code, formatting, lint, types, tests, build and documentation
 npm run check:live  # asks public servers
 npm run check:transactions  # changes a GeoServer of its own, in Docker
 ```

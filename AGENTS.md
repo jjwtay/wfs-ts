@@ -40,6 +40,14 @@ A package that does nothing yet is `private`. The change that implements it remo
 - **No Fetching and No Map Libraries.** Requests are returned as URLs, and as text for those that are sent as XML.
 - **Fixtures:** Add a document of a real server only when its license allows redistribution, with that license beside it. Otherwise write one.
 
+## Documentation
+
+The site in `docs/` (VitePress) is not online yet: no workflow publishes it. `npm run docs:dev` shows it.
+
+- **The API Reference Is Generated** from the doc comments into `docs/api/`, with a page for each package. An export without one fails `npm run docs:api`. A new package is added to `docs/scripts/api/packages.ts`.
+- **Package Pages Are READMEs:** `docs/packages/*.md` include them. Guides are in `docs/guide/`.
+- **The Page About Filters** shows the XML that `@wfs-ts/filter` makes from the code in `docs/guide/filter-samples.ts`.
+
 ## Strict Test-Driven Development (TDD) Workflow
 
 Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** cycle: a failing test first, that fails for the right reason, then the least code that makes it pass, then cleaning up. Test behavior through the public API whenever possible. Include type-level assertions (`expectTypeOf`) for generic or complex public types.
@@ -54,6 +62,6 @@ Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** c
 
 ## Definition of Done (Completion Gate)
 
-1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests and build.
+1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests, build and the documentation site.
 2. The `README.md` files are updated to reflect any changes to packages, public APIs, behavior, or examples.
 3. A change that affects a published package has a changeset: run `npm run changeset`.

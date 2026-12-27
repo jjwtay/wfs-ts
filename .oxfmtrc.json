@@ -4,6 +4,7 @@
     "**/dist/**",
     "docs/api/**",
     "docs/.vitepress/cache/**",
+    "docs/.vitepress/dist/**",
     "**/src/generated/**",
     "schemas/**"
   ]
