@@ -2,7 +2,7 @@
 
 Typed libraries for the OGC Web Feature Service (WFS): capabilities, requests, filters and answers. A sibling of [wms-ts](https://github.com/jjwtay/wms-ts) and [gml-ts](https://github.com/jjwtay/gml-ts).
 
-Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
+The [documentation](https://jjwtay.github.io/wfs-ts/) has guides, what servers do differently, and the API reference. Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
 
 | Package                                       | What it is                                                                  |
 | --------------------------------------------- | --------------------------------------------------------------------------- |
