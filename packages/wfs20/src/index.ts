@@ -1,2 +1,6 @@
-/** The version of WFS that gets types here: see PLAN.md. */
-export type WfsVersion = "2.0.0";
+/**
+ * Public API entry point for @wfs-ts/wfs20. Re-exports only.
+ *
+ * The types are generated from the schemas of WFS 2.0; run `npm run generate` to rebuild them.
+ */
+export type * from "./generated/wfs20.js";

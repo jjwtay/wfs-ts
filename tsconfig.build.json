@@ -3,6 +3,12 @@
   "references": [
     {
       "path": "packages/wfs20/tsconfig.build.json"
+    },
+    {
+      "path": "packages/parser/tsconfig.build.json"
+    },
+    {
+      "path": "packages/request/tsconfig.build.json"
     }
   ]
 }

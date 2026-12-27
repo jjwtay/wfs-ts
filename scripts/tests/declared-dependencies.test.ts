@@ -33,7 +33,11 @@ function importedPackages(dir: string): string[] {
 
 describe("the packages", () => {
   it("are found", () => {
-    expect(packages.map(({ manifest }) => manifest.name)).toEqual(["@wfs-ts/wfs20"]);
+    expect(packages.map(({ manifest }) => manifest.name)).toEqual([
+      "@wfs-ts/parser",
+      "@wfs-ts/request",
+      "@wfs-ts/wfs20",
+    ]);
   });
 
   // The type declarations keep type-only imports, so those have to be installed too.

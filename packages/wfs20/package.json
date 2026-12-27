@@ -1,7 +1,6 @@
 {
   "name": "@wfs-ts/wfs20",
   "version": "0.0.0",
-  "private": true,
   "description": "TypeScript types for OGC WFS 2.0, with its filters (FES 2.0).",
   "keywords": [
     "fes",
@@ -40,6 +39,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "prepack": "node ../../scripts/source-condition.ts strip",
     "postpack": "node ../../scripts/source-condition.ts restore"
+  },
+  "dependencies": {
+    "@xmlez/adapter": ">=0.19.0 <1.0.0"
   },
   "engines": {
     "node": ">=20"
