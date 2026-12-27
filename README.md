@@ -4,13 +4,14 @@ Typed libraries for the OGC Web Feature Service (WFS): capabilities, requests, f
 
 Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
 
-| Package                               | What it is                                                                  |
-| ------------------------------------- | --------------------------------------------------------------------------- |
-| [`@wfs-ts/request`](packages/request) | Builds the URLs of requests                                                 |
-| [`@wfs-ts/filter`](packages/filter)   | Makes filters, and requests with them as XML                                |
-| [`@wfs-ts/parser`](packages/parser)   | Parses capabilities, stored queries, exceptions and the counts of an answer |
-| [`@wfs-ts/schema`](packages/schema)   | Reads the fields of feature types and their types                           |
-| [`@wfs-ts/wfs20`](packages/wfs20)     | Types for WFS 2.0 and FES 2.0                                               |
+| Package                                       | What it is                                                                  |
+| --------------------------------------------- | --------------------------------------------------------------------------- |
+| [`@wfs-ts/request`](packages/request)         | Builds the URLs of requests                                                 |
+| [`@wfs-ts/filter`](packages/filter)           | Makes filters, and requests with them as XML                                |
+| [`@wfs-ts/parser`](packages/parser)           | Parses capabilities, stored queries, exceptions and the counts of an answer |
+| [`@wfs-ts/schema`](packages/schema)           | Reads the fields of feature types and their types                           |
+| [`@wfs-ts/transaction`](packages/transaction) | Writes changes to features as XML. Not tested against a server yet          |
+| [`@wfs-ts/wfs20`](packages/wfs20)             | Types for WFS 2.0 and FES 2.0                                               |
 
 ```ts
 import { toGeoJson } from "@gml-ts/geojson";

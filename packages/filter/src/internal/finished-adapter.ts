@@ -63,6 +63,13 @@ function namespaceAttributes(
  * An adapter that finishes a document before it is written. It declares `namespaces` on the root
  * element, leaves out the declarations that are not used, and gives every geometry and time an identifier of its own: each is made alone, and GML
  * wants them to be unique in a document.
+ *
+ * It is for requests that you write yourself, with a function such as `buildTransaction` of
+ * `@wfs-ts/parser`.
+ *
+ * @param adapter - The adapter that writes the document.
+ * @param namespaces - The namespace of each prefix to declare.
+ * @returns The adapter. When it writes, it throws a `RangeError` for a prefix that is used already.
  */
 export function finishedAdapter(
   adapter: XmlAdapter,

@@ -33,7 +33,15 @@ function notParsed(): never {
   throw new TypeError("this adapter only writes");
 }
 
-/** GML 3.2 of a geometry, whose coordinates have x first and are those of `srsName`. */
+/**
+ * A geometry of GeoJSON as an element of GML 3.2, for requests that you write yourself.
+ *
+ * @param geometry - The geometry, whose coordinates have x first.
+ * @param options - See {@link GeometryOptions}.
+ * @returns The element. Its `gml:id` is not unique: {@link finishedAdapter} takes care of that.
+ * @throws `UnknownAxisOrderError` of `@wfs-ts/request` when the order of the axes of `srsName` is not
+ * known and there is no `axisOrder`.
+ */
 export function geometryElement(
   geometry: Geometry,
   { srsName = DEGREES, axisOrder = axisOrderOf(srsName) }: GeometryOptions = {},

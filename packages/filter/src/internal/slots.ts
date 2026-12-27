@@ -41,7 +41,13 @@ export function slotOf(predicate: Predicate): UnaryLogicOpType {
   }
 }
 
-/** The `<Filter>` with `predicate`. Identifiers are listed in it, which every server has to know. */
+/**
+ * The `<Filter>` that has a predicate, for requests that you write yourself. {@link filterXml} and
+ * {@link getFeatureXml} do this by themselves.
+ *
+ * @param predicate - The predicate. The identifiers of {@link hasId} are listed in the filter itself.
+ * @returns The element, typed by `@wfs-ts/wfs20`.
+ */
 export function filterOf(predicate: Predicate): Filter {
   if (predicate.kind === "Or") {
     const { items = [] } = predicate;

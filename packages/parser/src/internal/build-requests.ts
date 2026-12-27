@@ -1,9 +1,10 @@
-import type { Filter, GetFeature } from "@wfs-ts/wfs20";
+import type { Filter, GetFeature, Transaction } from "@wfs-ts/wfs20";
 import type { XmlAdapter } from "@xmlez/adapter";
 
 import {
   buildFilter as writeFilter,
   buildGetFeature as writeGetFeature,
+  buildTransaction as writeTransaction,
 } from "../generated/wfs20.xml.js";
 
 /**
@@ -31,4 +32,16 @@ export function buildFilter(filter: Filter, adapter: XmlAdapter): string {
  */
 export function buildGetFeature(request: GetFeature, adapter: XmlAdapter): string {
   return writeGetFeature(request, adapter);
+}
+
+/**
+ * Writes a Transaction request as XML, to send with `POST`. `@wfs-ts/transaction` has functions that
+ * make its actions, and `transactionXml` to write those.
+ *
+ * @param request - The `<Transaction>` element, typed by `@wfs-ts/wfs20`.
+ * @param adapter - Serializes the XML, such as `domParserAdapter` from `@xmlez/adapter-domparser`.
+ * @returns The XML, without an XML declaration.
+ */
+export function buildTransaction(request: Transaction, adapter: XmlAdapter): string {
+  return writeTransaction(request, adapter);
 }

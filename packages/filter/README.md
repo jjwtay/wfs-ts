@@ -45,6 +45,7 @@ Any adapter of `@xmlez` works. `findOperation(capabilities, "GetFeature")` of [`
 - **The feature comes first.** `spatial("Contains", "ex:geom", point)` finds features that contain the point.
 - **Coordinates have x, or the longitude, first,** as in GeoJSON, and are degrees unless you pass their `srsName`. They are not converted, only written in the order of the axes of that system. One whose order is not known throws an `UnknownAxisOrderError` of `@wfs-ts/request`, until you pass `axisOrder`.
 - **Filters are plain objects,** typed by [`@wfs-ts/wfs20`](../wfs20). They can be compared, stored and sent as JSON.
+- **For requests of your own** there are `filterOf`, `geometryElement` and `finishedAdapter`, which `@wfs-ts/transaction` uses too.
 
 ## What servers do
 

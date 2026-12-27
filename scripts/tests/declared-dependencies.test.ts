@@ -38,6 +38,7 @@ describe("the packages", () => {
       "@wfs-ts/parser",
       "@wfs-ts/request",
       "@wfs-ts/schema",
+      "@wfs-ts/transaction",
       "@wfs-ts/wfs20",
     ]);
   });

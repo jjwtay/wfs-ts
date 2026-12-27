@@ -25,15 +25,15 @@ What is left is what the siblings have too: documents typed from the schemas, an
 
 ## Packages
 
-| Package               | What it is                                                                   | Source         |
-| --------------------- | ---------------------------------------------------------------------------- | -------------- |
-| `@wfs-ts/wfs20`       | Types for WFS 2.0, FES 2.0 and what they use of OWS 1.1                      | Generated      |
-| `@wfs-ts/parser`      | Capabilities, stored queries, the counts of an answer, exceptions            | Generated core |
-| `@wfs-ts/request`     | URLs for the operations that read, and the next page                         | Hand-written   |
-| `@wfs-ts/filter`      | Functions that make filters, and write them as XML                           | Hand-written   |
-| `@wfs-ts/schema`      | The fields of a feature type and their types, from DescribeFeatureType       | Hand-written   |
-| `@wfs-ts/transaction` | Insert, update, replace and delete as XML, and their answer. Open, see below | Generated core |
-| `@wfs-ts/wfs11`       | Types for WFS 1.1.0                                                          | Generated      |
+| Package               | What it is                                                             | Source         |
+| --------------------- | ---------------------------------------------------------------------- | -------------- |
+| `@wfs-ts/wfs20`       | Types for WFS 2.0, FES 2.0 and what they use of OWS 1.1                | Generated      |
+| `@wfs-ts/parser`      | Capabilities, stored queries, the counts of an answer, exceptions      | Generated core |
+| `@wfs-ts/request`     | URLs for the operations that read, and the next page                   | Hand-written   |
+| `@wfs-ts/filter`      | Functions that make filters, and write them as XML                     | Hand-written   |
+| `@wfs-ts/schema`      | The fields of a feature type and their types, from DescribeFeatureType | Hand-written   |
+| `@wfs-ts/transaction` | Insert, update, replace and delete as XML                              | Hand-written   |
+| `@wfs-ts/wfs11`       | Types for WFS 1.1.0                                                    | Generated      |
 
 ## What was measured
 
@@ -88,6 +88,14 @@ On December 27, 2026, with `xmlez` 0.19, `@gml-ts/parser` 0.9.2, and three live 
 - **`@xmlez/xsd` is not used.** It reads all of XML Schema, but wants `typescript` as a peer dependency, which is too much for a package for browsers.
 - **GeoMet does not describe all of its types within 30 seconds.** Ask for the ones that you need.
 
+### Changes
+
+No server was asked. With `libxml2`, what `transactionXml` writes was checked against the schemas of WFS 2.0 and GML 3.2.1, and the sample schema that the OGC has with its examples of transactions.
+
+- **Insert, update, replace and delete are valid,** and so is a `GetFeature` with most kinds of filters. The examples of the OGC were valid too, and two documents with mistakes on purpose were not.
+- **The order of the properties matters:** those of a feature in another order than the schema has are not valid. So the `fields` give the order.
+- **A feature with elements in its properties,** as `RoadL_1M` of the examples, cannot be written.
+
 ## Order
 
 1. **Types, parser and request, 0.1.0** (done, not released)**:** `wfs20`, `parser` and `request`.
@@ -95,7 +103,8 @@ On December 27, 2026, with `xmlez` 0.19, `@gml-ts/parser` 0.9.2, and three live 
 2. **Filters, 0.2.0** (done, not released)**:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
    - Done when each kind of operator that a server lists is accepted by it.
 3. **Fields, 0.3.0** (done, not released)**:** `schema`, so that an application can offer fields to filter by.
-4. **Changes, 0.4.0:** `transaction`, if wanted.
+4. **Changes, 0.4.0** (written, not tested against a server, not released)**:** `transaction`, from GeoJSON and filters.
+   - Done when a server of our own takes an insert, an update, a replace and a delete, and has the features that it should.
 5. **WFS 1.1.0, 0.5.0:** types, and all of the above for it.
 
 Nothing is released until all of the new libraries are done.
@@ -107,8 +116,9 @@ Made on December 27, 2026:
 - **No change to `xmlez` is needed** for WFS 2.0; see above.
 - **GetFeature as XML to send with POST comes with the filters,** which are what makes a URL too long.
 - **`@wms-ts/epsg` has the order of axes.** It has no dependencies, and a second table would only differ from it in time.
+- **Changes to data are wanted, and are written before there is a server to test them on.** They are marked as not tested until then.
 
 Open:
 
-- [ ] Are changes to the data of a server (`transaction`) wanted? Suggested: yes, but only as documents to send, and after filters. No public server to test them on was looked for yet.
+- [ ] **Test `transaction` against a server.** Never a public one. A GeoServer in a local container would do, and deegree as a second one. To look at: whether they accept the order and the namespaces, `null` in an update, a replace, and what identifiers they answer with.
 - [ ] Is WFS 1.1.0 wanted? Suggested: yes, last. MapServer and GeoServer both still answer it, but the same servers have 2.0.
