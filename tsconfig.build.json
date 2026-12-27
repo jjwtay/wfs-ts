@@ -9,6 +9,9 @@
     },
     {
       "path": "packages/request/tsconfig.build.json"
+    },
+    {
+      "path": "packages/filter/tsconfig.build.json"
     }
   ]
 }

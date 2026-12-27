@@ -18,18 +18,19 @@ const url = getFeatureUrl("https://example.com/wfs", {
 });
 ```
 
-| Function                                           | Request                                           |
-| -------------------------------------------------- | ------------------------------------------------- |
-| `getCapabilitiesUrl`                               | GetCapabilities                                   |
-| `describeFeatureTypeUrl`                           | DescribeFeatureType: the schema of feature types  |
-| `getFeatureUrl`                                    | GetFeature, and only their number with `hitsOnly` |
-| `getPropertyValueUrl`                              | GetPropertyValue: the values of one property      |
-| `listStoredQueriesUrl`, `describeStoredQueriesUrl` | ListStoredQueries and DescribeStoredQueries       |
-| `storedQueryUrl`                                   | GetFeature with a stored query                    |
-| `nextStartIndex`                                   | None: it gives the `startIndex` of the next page  |
+| Function                                           | Request                                                        |
+| -------------------------------------------------- | -------------------------------------------------------------- |
+| `getCapabilitiesUrl`                               | GetCapabilities                                                |
+| `describeFeatureTypeUrl`                           | DescribeFeatureType: the schema of feature types               |
+| `getFeatureUrl`                                    | GetFeature, and only their number with `hitsOnly`              |
+| `getPropertyValueUrl`                              | GetPropertyValue: the values of one property                   |
+| `listStoredQueriesUrl`, `describeStoredQueriesUrl` | ListStoredQueries and DescribeStoredQueries                    |
+| `storedQueryUrl`                                   | GetFeature with a stored query                                 |
+| `boxInAxisOrder`                                   | None: it gives a box as WFS wants it, for requests of your own |
+| `nextStartIndex`                                   | None: it gives the `startIndex` of the next page               |
 
 - **A box is always west, south, east, north.** The order in the URL is that of the axes of the system, from [`@wms-ts/epsg`](https://github.com/jjwtay/wms-ts). With the wrong order, a server finds nothing and does not say why. So a system that is not known throws an `UnknownAxisOrderError`, until you pass `axisOrder`.
-- **`bbox`, `filter` and `resourceIds` exclude each other.** `filter` is a `<Filter>` of FES 2.0 as XML.
+- **`bbox`, `filter` and `resourceIds` exclude each other.** `filter` is a `<Filter>` of FES 2.0 as XML, which [`@wfs-ts/filter`](../filter) makes.
 - **One feature type for each request.** WFS takes a list as a join.
 - **Parameters that WFS does not have,** such as `map` or `CQL_FILTER`, go in `params`.
 

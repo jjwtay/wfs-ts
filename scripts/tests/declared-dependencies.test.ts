@@ -34,6 +34,7 @@ function importedPackages(dir: string): string[] {
 describe("the packages", () => {
   it("are found", () => {
     expect(packages.map(({ manifest }) => manifest.name)).toEqual([
+      "@wfs-ts/filter",
       "@wfs-ts/parser",
       "@wfs-ts/request",
       "@wfs-ts/wfs20",

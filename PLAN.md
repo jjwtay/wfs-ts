@@ -30,7 +30,7 @@ What is left is what the siblings have too: documents typed from the schemas, an
 | `@wfs-ts/wfs20`       | Types for WFS 2.0, FES 2.0 and what they use of OWS 1.1                      | Generated      |
 | `@wfs-ts/parser`      | Capabilities, stored queries, the counts of an answer, exceptions            | Generated core |
 | `@wfs-ts/request`     | URLs for the operations that read, and the next page                         | Hand-written   |
-| `@wfs-ts/filter`      | Functions that make filters, and write them as XML                           | Generated core |
+| `@wfs-ts/filter`      | Functions that make filters, and write them as XML                           | Hand-written   |
 | `@wfs-ts/schema`      | The fields of a feature type and their types, from DescribeFeatureType       | Hand-written   |
 | `@wfs-ts/transaction` | Insert, update, replace and delete as XML, and their answer. Open, see below | Generated core |
 | `@wfs-ts/wfs11`       | Types for WFS 1.1.0                                                          | Generated      |
@@ -65,11 +65,24 @@ On December 27, 2026, with `xmlez` 0.19, `@gml-ts/parser` 0.9.2, and three live 
 - **The order of axes matters.** At PDOK, a box with latitude first found features, and the same box with longitude first found none, without an error.
 - **A filter in the URL works,** as XML in `filter`: tried with `Intersects` at PDOK. Long ones have to be sent with POST.
 
+### Filters
+
+`check:live` sends every operator that MapServer (two), GeoServer and ArcGIS Server list, with GET and with POST, and compares the counts: those of `Intersects` and `Disjoint` have to be all features together, for example. The temporal ones were only tried at GeoServer, the only one with a time to compare.
+
+- **MapServer accepted all that it lists,** except that `During` was not tried.
+- **GeoServer refused six:** `PropertyIsNil`; `After`, `Before` and `TEquals` with a `gml:TimeInstant`, for a column of timestamps; and `BegunBy` and `EndedBy`. With a `Literal` instead, `After` works, but so does `PropertyIsGreaterThan`, which every server has. So `temporal` writes GML, as the standard has it.
+- **ArcGIS Server refused `DWithin` and `Beyond`,** and its `Disjoint` finds nothing, whatever the geometry.
+- **A firewall blocks filters in the URL** at nowCOAST, with status 403 and a page of HTML: those with prefixes and namespaces, but not a bare `<Filter>`, which is not valid. POST works.
+- **The prefix of a feature type needs no `xmlns`** in a request, at all of them. The option `namespaces` is for others.
+- **`m`, `metre`, `km` and the URI of UCUM** all work as the unit of a distance at GeoServer and MapServer.
+- **Bundle size,** minified and gzipped: 5 kB for comparisons and `filterXml`, and 18 kB with `spatial`, which brings the writer of GML.
+- **Several `ResourceId`** work in `Filter` itself and in `Or`, at MapServer and GeoServer.
+
 ## Order
 
 1. **Types, parser and request, 0.1.0** (done, not released)**:** `wfs20`, `parser` and `request`.
    - Done when the capabilities of the three servers are read with nothing reported that the schema has, and written back to a document that reads the same; and when the URLs that are built find features on each of them.
-2. **Filters, 0.2.0:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
+2. **Filters, 0.2.0** (done, not released)**:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
    - Done when each kind of operator that a server lists is accepted by it.
 3. **Fields, 0.3.0:** `schema`, so that an application can offer fields to filter by.
 4. **Changes, 0.4.0:** `transaction`, if wanted.

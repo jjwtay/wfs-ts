@@ -7,6 +7,7 @@ This repository houses the `@wfs-ts` packages: typed documents, requests and fil
 - **`@wfs-ts/wfs20`** (`packages/wfs20`): types for WFS 2.0 and FES 2.0. Generated, types only.
 - **`@wfs-ts/parser`** (`packages/parser`): parses capabilities, stored queries, exceptions and the counts of an answer. Generated core, hand-written API.
 - **`@wfs-ts/request`** (`packages/request`): builds the URLs of requests, and finds the next page. Hand-written.
+- **`@wfs-ts/filter`** (`packages/filter`): makes filters from plain functions and GeoJSON, and writes them and GetFeature as XML. Hand-written, on the generated core of `parser`.
 
 A package that does nothing yet is `private`. The change that implements it removes that.
 
@@ -32,7 +33,7 @@ A package that does nothing yet is `private`. The change that implements it remo
 - **Never Guess the Axis Order:** Boxes are taken as west, south, east and north. The system of coordinates decides the order in the request, from `@wms-ts/epsg`; one that it does not know needs an explicit order.
 - **The Property Comes First** in every operator that is built, and the geometry or the value second. The generated types do not keep the order of the two, and for `Within` and `Contains` it changes the meaning.
 - **Never Follow the Link to the Next Page:** Servers leave it out, give it after the last page, or break it. Go by the counts.
-- **Check With Real Servers:** `npm run check:live` asks servers of four makers. It is not a part of `npm run check`.
+- **Check With Real Servers:** `npm run check:live` asks servers of four makers. It is not a part of `npm run check`. It sends every operator that a server lists; one that a server refuses or gets wrong is in `scripts/check-live/servers.ts`, with a reason.
 - **The Document Is Faithful, and Reading Is Tolerant:** What cannot be read is left out and reported, never lost silently.
 - **No Fetching and No Map Libraries.** Requests are returned as URLs, and as text for those that are sent as XML.
 - **Fixtures:** Add a document of a real server only when its license allows redistribution, with that license beside it. Otherwise write one.

@@ -1,6 +1,7 @@
 /**
  * Public API entry point for @wfs-ts/parser. Re-exports only.
  */
+export { buildFilter, buildGetFeature } from "./internal/build-requests.js";
 export { buildCapabilities, parseCapabilities } from "./internal/capabilities.js";
 export { findOperation } from "./internal/find-operation.js";
 export { parseException } from "./internal/parse-exception.js";

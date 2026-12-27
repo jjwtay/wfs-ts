@@ -1,0 +1,57 @@
+{
+  "name": "@wfs-ts/filter",
+  "version": "0.0.0",
+  "description": "Makes the filters of OGC WFS 2.0 (FES 2.0) with plain functions and GeoJSON, and writes requests that have one as XML.",
+  "keywords": [
+    "fes",
+    "filter",
+    "geojson",
+    "ogc",
+    "typescript",
+    "wfs"
+  ],
+  "bugs": "https://github.com/jjwtay/wfs-ts/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjwtay/wfs-ts.git",
+    "directory": "packages/filter"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@wfs-ts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/source-condition.ts strip",
+    "postpack": "node ../../scripts/source-condition.ts restore"
+  },
+  "dependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@wfs-ts/parser": "0.0.0",
+    "@wfs-ts/request": "0.0.0",
+    "@wfs-ts/wfs20": "0.0.0",
+    "@xmlez/adapter": ">=0.19.0 <1.0.0"
+  },
+  "peerDependencies": {
+    "@gml-ts/geojson": "^0.9.2",
+    "@gml-ts/parser": "^0.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

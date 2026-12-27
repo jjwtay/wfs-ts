@@ -1,6 +1,7 @@
 /**
  * Asks public servers, and fails when something in their answers is not read, is not the same after
- * writing it, or when the URLs that are built do not find what they should.
+ * writing it, or when the URLs and filters that are made do not find what they
+ * should.
  *
  * It is not a part of `npm run check`, so that a server being down never blocks a change. Run it with
  * `npm run check:live`, which builds the packages first.
@@ -10,6 +11,7 @@ import process from "node:process";
 
 import { toGeoJson } from "@gml-ts/geojson";
 import { parseGml } from "@gml-ts/parser";
+import { filterXml, getFeatureXml, type Predicate } from "@wfs-ts/filter";
 import {
   buildCapabilities,
   findOperation,
@@ -29,8 +31,10 @@ import {
   nextStartIndex,
   storedQueryUrl,
 } from "@wfs-ts/request";
+import type { FilterCapabilities } from "@wfs-ts/wfs20";
 import { saxAdapter } from "@xmlez/adapter-sax";
 
+import { checkFilters } from "./check-live/filters.ts";
 import { type Server, SERVERS } from "./check-live/servers.ts";
 
 const TIMEOUT_MS = 30_000;
@@ -45,11 +49,24 @@ async function get(url: string): Promise<string> {
   return (await fetch(url, { signal, headers: { "user-agent": "wfs-check" } })).text();
 }
 
+async function post(url: string, body: string): Promise<string> {
+  const headers = { "content-type": "text/xml", "user-agent": "wfs-check" };
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  return (await fetch(url, { method: "POST", body, headers, signal })).text();
+}
+
 type Query = NonNullable<Server["query"]>;
 type Check = (problem: string) => unknown;
 
-/** Checks that the capabilities are read whole, and gives the URL for GetFeature. */
-async function checkCapabilities(url: string, tell: Check): Promise<string> {
+/** Where a server takes GetFeature, and what its filters have. */
+interface Offer {
+  readonly getUrl: string;
+  readonly postUrl: string;
+  readonly filters: FilterCapabilities | undefined;
+}
+
+/** Checks that the capabilities are read whole. */
+async function checkCapabilities(url: string, tell: Check): Promise<Offer> {
   const onReport = ({ message, path }: { message: string; path: string }): unknown =>
     tell(`${message}: ${path}`);
   const document = parseCapabilities(await get(getCapabilitiesUrl(url)), saxAdapter, { onReport });
@@ -57,11 +74,15 @@ async function checkCapabilities(url: string, tell: Check): Promise<string> {
   if (!isDeepStrictEqual(again, document)) {
     tell("the capabilities are not the same after writing them");
   }
-  const getUrl = findOperation(document, "GetFeature")?.getUrl;
-  if (getUrl === undefined) {
-    tell("GetFeature has no URL");
+  const { getUrl, postUrl } = findOperation(document, "GetFeature") ?? {};
+  if (getUrl === undefined || postUrl === undefined) {
+    tell("GetFeature has no URL for GET or none for POST");
   }
-  return getUrl ?? url;
+  return {
+    getUrl: getUrl ?? url,
+    postUrl: postUrl ?? url,
+    filters: document.Filter_Capabilities,
+  };
 }
 
 /** Checks the stored queries, and that one of them gives the feature `id`. */
@@ -128,9 +149,29 @@ async function checkBox(url: string, query: Query, total: number, tell: Check): 
   return String(features[0]?.id);
 }
 
+/** How many features fit `filter`. Both ways to send it have to give the same, where both work. */
+async function countOf(
+  offer: Offer,
+  { typeName, onlyPost = false }: Query,
+  filter: Predicate,
+): Promise<number> {
+  const options = { typeName, hitsOnly: true };
+  const url = getFeatureUrl(offer.getUrl, { ...options, filter: filterXml(filter, saxAdapter) });
+  const answers = await Promise.all([
+    post(offer.postUrl, getFeatureXml({ ...options, filter }, saxAdapter)),
+    ...(onlyPost ? [] : [get(url)]),
+  ]);
+  const [sent, inUrl = sent] = answers.map((xml) => parseResultInfo(xml, saxAdapter).matched);
+  if (sent === undefined || inUrl !== sent) {
+    throw new Error(`${inUrl} features with GET, and ${sent} with POST`);
+  }
+  return sent;
+}
+
 /** Checks the operations for the features of one type. */
-async function checkFeatures(url: string, query: Query, tell: Check): Promise<void> {
-  const { typeName } = query;
+async function checkFeatures(offer: Offer, query: Query, tell: Check): Promise<void> {
+  const { getUrl: url, filters } = offer;
+  const { typeName, fields, bbox } = query;
   const [hits, schema, exception] = await Promise.all([
     get(getFeatureUrl(url, { typeName, hitsOnly: true })),
     get(describeFeatureTypeUrl(url, { typeNames: [typeName] })),
@@ -147,8 +188,17 @@ async function checkFeatures(url: string, query: Query, tell: Check): Promise<vo
     checkBox(url, query, total, tell),
     checkPages(url, query, total, tell),
   ]);
-  await checkStoredQueries(url, id, tell);
-  console.log(`  ${typeName}: ${total} features`);
+  const [, operators = 0] = await Promise.all([
+    checkStoredQueries(url, id, tell),
+    filters &&
+      checkFilters(
+        filters,
+        { fields, bbox, total, id },
+        (filter) => countOf(offer, query, filter),
+        tell,
+      ),
+  ]);
+  console.log(`  ${typeName}: ${total} features, ${operators} kinds of filters`);
 }
 
 /** What is wrong with a server. One that does not answer has a problem too. */
@@ -156,9 +206,9 @@ async function problemsOf({ url, query }: Server): Promise<readonly string[]> {
   const problems: string[] = [];
   const tell: Check = (problem) => problems.push(problem);
   try {
-    const getUrl = await checkCapabilities(url, tell);
+    const offer = await checkCapabilities(url, tell);
     if (query !== undefined) {
-      await checkFeatures(getUrl, query, tell);
+      await checkFeatures(offer, query, tell);
     }
   } catch (error) {
     tell(error instanceof Error ? error.message : String(error));

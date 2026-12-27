@@ -2,6 +2,7 @@
  * Public API entry point for @wfs-ts/request. Re-exports only.
  */
 export { type AxisOrder, axisOrderOf } from "@wms-ts/epsg";
+export { boxInAxisOrder } from "./internal/box-in-axis-order.js";
 export { describeFeatureTypeUrl } from "./internal/describe-feature-type.js";
 export { getCapabilitiesUrl } from "./internal/get-capabilities.js";
 export { getFeatureUrl } from "./internal/get-feature.js";
