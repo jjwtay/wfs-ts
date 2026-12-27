@@ -100,16 +100,16 @@ With `libxml2`, what `transactionXml` writes was checked against the schemas of 
 
 ## Order
 
-1. **Types, parser and request, 0.1.0** (done, not released)**:** `wfs20`, `parser` and `request`.
+1. **Types, parser and request, 0.1.0** (done)**:** `wfs20`, `parser` and `request`.
    - Done when the capabilities of the three servers are read with nothing reported that the schema has, and written back to a document that reads the same; and when the URLs that are built find features on each of them.
-2. **Filters, 0.2.0** (done, not released)**:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
+2. **Filters, 0.2.0** (done)**:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
    - Done when each kind of operator that a server lists is accepted by it.
-3. **Fields, 0.3.0** (done, not released)**:** `schema`, so that an application can offer fields to filter by.
-4. **Changes, 0.4.0** (done, not released)**:** `transaction`, from GeoJSON and filters.
+3. **Fields, 0.3.0** (done)**:** `schema`, so that an application can offer fields to filter by.
+4. **Changes, 0.4.0** (done)**:** `transaction`, from GeoJSON and filters.
    - Done when a server of our own takes an insert, an update, a replace and a delete, and has the features that it should.
 5. **WFS 1.1.0:** left out for now. It comes when there is a server to use that has nothing newer.
 
-Nothing is released until all of the new libraries are done.
+All of it was released together, as 0.1.0.
 
 ## Decisions
 

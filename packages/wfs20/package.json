@@ -1,6 +1,6 @@
 {
   "name": "@wfs-ts/wfs20",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TypeScript types for OGC WFS 2.0, with its filters (FES 2.0).",
   "keywords": [
     "fes",

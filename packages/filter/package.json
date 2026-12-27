@@ -1,6 +1,6 @@
 {
   "name": "@wfs-ts/filter",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Makes the filters of OGC WFS 2.0 (FES 2.0) with plain functions and GeoJSON, and writes requests that have one as XML.",
   "keywords": [
     "fes",
@@ -42,9 +42,9 @@
   },
   "dependencies": {
     "@types/geojson": "^7946.0.16",
-    "@wfs-ts/parser": "0.0.0",
-    "@wfs-ts/request": "0.0.0",
-    "@wfs-ts/wfs20": "0.0.0",
+    "@wfs-ts/parser": "0.1.0",
+    "@wfs-ts/request": "0.1.0",
+    "@wfs-ts/wfs20": "0.1.0",
     "@xmlez/adapter": ">=0.19.0 <1.0.0"
   },
   "peerDependencies": {
