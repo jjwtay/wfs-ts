@@ -6,7 +6,7 @@ Typed WFS for TypeScript. Started from the [roadmap of wms-ts](https://github.co
 
 Supporting libraries for an application that comes later: what a server offers, how to ask for features, and what it answers.
 
-- **WFS 2.0 first,** also called 2.0.0 and 2.0.2, which have the same schema. 1.1.0 comes after it. 1.0.0 is not planned.
+- **WFS 2.0 first,** also called 2.0.0 and 2.0.2, which have the same schema. 1.1.0 is left out for now, and 1.0.0 is not planned.
 - **Features are read by [`gml-ts`](https://github.com/jjwtay/gml-ts),** and converted to GeoJSON by it.
 - **No fetching and no map libraries.** Requests are URLs, or text to send.
 - **OGC API – Features is not a part.** It is JSON, and shares nothing with this.
@@ -105,7 +105,7 @@ No server was asked. With `libxml2`, what `transactionXml` writes was checked ag
 3. **Fields, 0.3.0** (done, not released)**:** `schema`, so that an application can offer fields to filter by.
 4. **Changes, 0.4.0** (written, not tested against a server, not released)**:** `transaction`, from GeoJSON and filters.
    - Done when a server of our own takes an insert, an update, a replace and a delete, and has the features that it should.
-5. **WFS 1.1.0, 0.5.0:** types, and all of the above for it.
+5. **WFS 1.1.0:** left out for now. It comes when there is a server to use that has nothing newer.
 
 Nothing is released until all of the new libraries are done.
 
@@ -117,8 +117,8 @@ Made on December 27, 2026:
 - **GetFeature as XML to send with POST comes with the filters,** which are what makes a URL too long.
 - **`@wms-ts/epsg` has the order of axes.** It has no dependencies, and a second table would only differ from it in time.
 - **Changes to data are wanted, and are written before there is a server to test them on.** They are marked as not tested until then.
+- **WFS 1.1.0 is left out for now.** MapServer and GeoServer answer it, but have 2.0 too.
 
 Open:
 
 - [ ] **Test `transaction` against a server.** Never a public one. A GeoServer in a local container would do, and deegree as a second one. To look at: whether they accept the order and the namespaces, `null` in an update, a replace, and what identifiers they answer with.
-- [ ] Is WFS 1.1.0 wanted? Suggested: yes, last. MapServer and GeoServer both still answer it, but the same servers have 2.0.
