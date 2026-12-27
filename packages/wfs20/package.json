@@ -1,0 +1,47 @@
+{
+  "name": "@wfs-ts/wfs20",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TypeScript types for OGC WFS 2.0, with its filters (FES 2.0).",
+  "keywords": [
+    "fes",
+    "filter",
+    "gis",
+    "ogc",
+    "typescript",
+    "wfs"
+  ],
+  "bugs": "https://github.com/jjwtay/wfs-ts/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjwtay/wfs-ts.git",
+    "directory": "packages/wfs20"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@wfs-ts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/source-condition.ts strip",
+    "postpack": "node ../../scripts/source-condition.ts restore"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

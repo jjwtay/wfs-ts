@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "typescript/no-explicit-any": "error"
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "docs/api/**",
+    "docs/.vitepress/cache/**",
+    "**/node_modules/**",
+    "**/src/generated/**"
+  ]
+}
