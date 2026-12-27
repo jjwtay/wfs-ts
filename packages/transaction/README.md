@@ -2,7 +2,7 @@
 
 Writes changes to the features of an OGC WFS 2.0 (WFS-T) as XML: features from GeoJSON, and filters from [`@wfs-ts/filter`](../filter). It does not send them.
 
-> **Not tested against a server yet.** What it writes was checked against the schemas of WFS 2.0 and GML 3.2, with the feature types of the OGC's own examples. How real servers take it is still to be seen. Try it on data that you can lose.
+Tested with GeoServer 3.0.3, whose mistakes are [below](#geoserver). Other servers are not tested yet.
 
 ```sh
 npm install @wfs-ts/transaction @wfs-ts/filter @gml-ts/geojson @gml-ts/parser @xmlez/adapter-domparser
@@ -44,8 +44,19 @@ insertedIds(response); // ["roads.57"]
 | `insertedIds`    | Gives the identifiers of the new features, also for one `handle` |
 
 - **Pass the `fields`,** which `parseFeatureTypes` of [`@wfs-ts/schema`](../schema) gives. Then the properties are in the order of the schema, the geometry goes in the right one, a `Date` fits its field, and a `Polygon` is written as a `MultiPolygon` where the type wants that. Without them, pass `geometryName`.
+- **A `name` and a `description`** can always be written, since GML gives them to every feature. The `fields` do not have them, also when GeoServer has columns that are called so.
 - **An update of every feature has to say so:** `update("ex:roads", { "ex:lanes": 2 }, "all")`. Without a filter it throws.
 - **`null`** takes a value away in `update`. In `insert` and `replace` the property is left out, or says that it has no value when it has to be there.
 - **Coordinates have x, or the longitude, first,** and are degrees unless you pass their `srsName`, as in `@wfs-ts/filter`. They are not converted: a server may want those of its own system.
 - **Properties with elements in them** cannot be written, such as those of INSPIRE. Locks are not there either.
 - **Actions are plain objects,** typed by [`@wfs-ts/wfs20`](../wfs20). `transactionXml` also takes ones that you make, such as a `Native`.
+
+## GeoServer
+
+Version 3.0.3 takes all of these changes, and a request that it refuses changes nothing. But it does some things wrong without saying so. This was with a GeoPackage; other kinds of data can differ.
+
+- **Do not use `replace` for a feature with a geometry.** GeoServer ignores the system of its coordinates, so a point in degrees gets its axes swapped. Use `update` with every property, and `null` for those that are to be gone.
+- **Do not change or remove by `withinDistance`.** It ignores the unit: on a layer in degrees, 1 meter was 1 degree, and more was changed than asked for. Use `spatial` with a polygon, or `hasId`.
+- **Name the property of a box:** `inBox(box, { property: "ex:geom" })`. Without it, a change fails. With it, one still fails when the type has a feature without a geometry.
+- **An `update` to an empty text** stores `{}`. Use `null`, if that will do. `insert` is right.
+- **Several inserts of one type** all get the `handle` of the first in the answer. The identifiers are in the order of the features.

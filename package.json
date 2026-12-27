@@ -19,6 +19,7 @@
     "generate:check": "node scripts/generate.ts --check",
     "check": "npm run generate:check && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
     "check:live": "npm run build && node scripts/check-live.ts",
+    "check:transactions": "npm run build && node scripts/check-transactions.ts",
     "clean": "rm -rf packages/*/dist packages/*/*.tsbuildinfo",
     "changeset": "changeset",
     "version": "changeset version && npm install --package-lock-only",

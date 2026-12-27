@@ -52,6 +52,7 @@ Any adapter of `@xmlez` works. `findOperation(capabilities, "GetFeature")` of [`
 The capabilities list the operators of a server, in `Filter_Capabilities`. Some are listed and do not work:
 
 - **For a time, `greaterThan` and `lessThan` with a `Date` are safer** than `temporal`. The GeoServer that was tried refused `After`, `Before` and `TEquals` for a column of timestamps, but took `During`. MapServer lists only `During`, and ArcGIS Server none.
+- **A distance can be in another unit than you ask for.** For a GeoPackage, GeoServer 3.0.3 took the number in the unit of the layer, such as degrees. Try it before you rely on it.
 - **ArcGIS Server** lists `DWithin` and `Beyond` and refuses both. Its `Disjoint` finds nothing: use `not(spatial("Intersects", …))`.
 - **A firewall can block XML in a URL,** as that of NOAA does, with an HTML page as the answer. Send `getFeatureXml` instead.
 - **MapServer refuses an identifier** that is not of the feature type, instead of finding nothing.

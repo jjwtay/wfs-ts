@@ -41,6 +41,10 @@ describe("update", () => {
       property("ex:built", "2026-01-02"),
     );
     expect(() => update("ex:roads", { nope: 1 }, "all", { fields })).toThrow(/nope/);
+    // GML gives a name to every feature.
+    expect(short(update("ex:roads", { "ex:name": "A" }, "all", { fields }))).toContain(
+      property("ex:name", "A"),
+    );
   });
 
   it("changes all features only when that is said", () => {

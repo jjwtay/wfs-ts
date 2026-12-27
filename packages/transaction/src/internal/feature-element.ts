@@ -3,10 +3,9 @@ import { createElement, type XmlElement, type XmlNode } from "@xmlez/adapter";
 import type { Feature, Geometry } from "geojson";
 
 import type { FeatureOptions } from "../types.js";
-import { findField } from "./find-field.js";
+import { allFields, findField, GML } from "./find-field.js";
 import { valueNodes } from "./value-nodes.js";
 
-const GML = "http://www.opengis.net/gml/3.2";
 const XSI = "http://www.w3.org/2001/XMLSchema-instance";
 const NAME = /^[\p{L}_][\p{L}\p{N}_.\-\u00B7]*$/u;
 
@@ -27,6 +26,9 @@ function elementName(
   }
   if (field.namespace === undefined) {
     return { tag: name, declared: prefix === undefined ? { xmlns: "" } : {} };
+  }
+  if (field.namespace === GML) {
+    return { tag: `gml:${name}`, declared: {} };
   }
   const other = prefix === "p" ? "q" : "p";
   return { tag: `${other}:${name}`, declared: { [`xmlns:${other}`]: field.namespace } };
@@ -73,7 +75,7 @@ function inOrder(
     findField(name, fields);
   }
   const values = new Map(entries);
-  return fields.map(({ name }) => [name, values.get(name)] as const);
+  return allFields(fields).map(({ name }) => [name, values.get(name)] as const);
 }
 
 /** The element of `feature`, which has all of its namespaces declared. */

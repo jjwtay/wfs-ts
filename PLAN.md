@@ -33,7 +33,6 @@ What is left is what the siblings have too: documents typed from the schemas, an
 | `@wfs-ts/filter`      | Functions that make filters, and write them as XML                     | Hand-written   |
 | `@wfs-ts/schema`      | The fields of a feature type and their types, from DescribeFeatureType | Hand-written   |
 | `@wfs-ts/transaction` | Insert, update, replace and delete as XML                              | Hand-written   |
-| `@wfs-ts/wfs11`       | Types for WFS 1.1.0                                                    | Generated      |
 
 ## What was measured
 
@@ -90,10 +89,13 @@ On December 27, 2026, with `xmlez` 0.19, `@gml-ts/parser` 0.9.2, and three live 
 
 ### Changes
 
-No server was asked. With `libxml2`, what `transactionXml` writes was checked against the schemas of WFS 2.0 and GML 3.2.1, and the sample schema that the OGC has with its examples of transactions.
+With `libxml2`, what `transactionXml` writes was checked against the schemas of WFS 2.0 and GML 3.2.1, and the sample schema that the OGC has with its examples of transactions.
 
 - **Insert, update, replace and delete are valid,** and so is a `GetFeature` with most kinds of filters. The examples of the OGC were valid too, and two documents with mistakes on purpose were not.
 - **The order of the properties matters:** those of a feature in another order than the schema has are not valid. So the `fields` give the order.
+- **GeoServer 3.0.3 took all kinds of changes** on December 27, 2026, in a local container with a GeoPackage. `check:transactions` repeats it.
+- **It makes six mistakes,** which the README of `transaction` has: the axes in a replace, the unit of a distance, a box without a property, a box when a feature has no geometry, an empty text in an update, and the handles of several inserts.
+- **It leaves columns called `name` and `description` out of its schema,** since GML has them. So these two can be written although they are not in the `fields`.
 - **A feature with elements in its properties,** as `RoadL_1M` of the examples, cannot be written.
 
 ## Order
@@ -103,7 +105,7 @@ No server was asked. With `libxml2`, what `transactionXml` writes was checked ag
 2. **Filters, 0.2.0** (done, not released)**:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
    - Done when each kind of operator that a server lists is accepted by it.
 3. **Fields, 0.3.0** (done, not released)**:** `schema`, so that an application can offer fields to filter by.
-4. **Changes, 0.4.0** (written, not tested against a server, not released)**:** `transaction`, from GeoJSON and filters.
+4. **Changes, 0.4.0** (done, not released)**:** `transaction`, from GeoJSON and filters.
    - Done when a server of our own takes an insert, an update, a replace and a delete, and has the features that it should.
 5. **WFS 1.1.0:** left out for now. It comes when there is a server to use that has nothing newer.
 
@@ -116,9 +118,9 @@ Made on December 27, 2026:
 - **No change to `xmlez` is needed** for WFS 2.0; see above.
 - **GetFeature as XML to send with POST comes with the filters,** which are what makes a URL too long.
 - **`@wms-ts/epsg` has the order of axes.** It has no dependencies, and a second table would only differ from it in time.
-- **Changes to data are wanted, and are written before there is a server to test them on.** They are marked as not tested until then.
+- **Changes to data are wanted, and are written before there is a server to test them on.** They were marked as not tested until then.
 - **WFS 1.1.0 is left out for now.** MapServer and GeoServer answer it, but have 2.0 too.
 
 Open:
 
-- [ ] **Test `transaction` against a server.** Never a public one. A GeoServer in a local container would do, and deegree as a second one. To look at: whether they accept the order and the namespaces, `null` in an update, a replace, and what identifiers they answer with.
+- [ ] **Test `transaction` with a second server,** such as deegree in a local container. Never a public one.

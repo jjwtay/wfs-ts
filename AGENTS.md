@@ -9,7 +9,7 @@ This repository houses the `@wfs-ts` packages: typed documents, requests and fil
 - **`@wfs-ts/request`** (`packages/request`): builds the URLs of requests, and finds the next page. Hand-written.
 - **`@wfs-ts/filter`** (`packages/filter`): makes filters from plain functions and GeoJSON, and writes them and GetFeature as XML. Hand-written, on the generated core of `parser`.
 - **`@wfs-ts/schema`** (`packages/schema`): reads the fields of feature types from DescribeFeatureType. Hand-written.
-- **`@wfs-ts/transaction`** (`packages/transaction`): writes insert, update, replace and delete as XML. Hand-written, on the generated core of `parser`. Not tested against a server yet; never do that with a public one.
+- **`@wfs-ts/transaction`** (`packages/transaction`): writes insert, update, replace and delete as XML. Hand-written, on the generated core of `parser`. `npm run check:transactions` tests it with a GeoServer in a local container; never do that with a public server.
 
 A package that does nothing yet is `private`. The change that implements it removes that.
 

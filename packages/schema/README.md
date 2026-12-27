@@ -35,7 +35,7 @@ Any adapter of `@xmlez` works. An exception of the server is thrown as a `Server
 
 Each field also has `required`, `many`, `nillable`, its `typeName` in the schema, and a `description` when there is one.
 
-- **The properties that GML gives to every feature are left out,** such as `gml:name` and `gml:description`. A feature can have them.
+- **The properties that GML gives to every feature are left out,** such as `gml:name` and `gml:description`. A feature can have them. GeoServer uses these for columns called `name` and `description`, which are then not in the schema.
 - **`geometryType` is what the server announces.** Features can have a `MultiPolygon` where it says `Polygon`.
 - **The integers of a server can be larger than those of JavaScript:** `xsd:long` and `xsd:integer` are both `integer`. `typeName` tells which.
 

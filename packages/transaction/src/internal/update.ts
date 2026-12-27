@@ -19,7 +19,8 @@ function propertyOf(name: string, value: unknown, options: UpdateOptions): Prope
  *
  * @param typeName - The name of the feature type, as the capabilities have it.
  * @param values - The new value of each property: a string, number, boolean, `Date` or geometry of
- * GeoJSON. `null` takes the value away, and `undefined` changes nothing.
+ * GeoJSON. `null` takes the value away, and `undefined` changes nothing. GeoServer makes `{}` of an
+ * empty string.
  * @param predicate - Which features to change, from `@wfs-ts/filter`, or `"all"` for every feature of
  * the type.
  * @param options - See {@link UpdateOptions}.

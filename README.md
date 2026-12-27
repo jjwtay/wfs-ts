@@ -10,7 +10,7 @@ Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
 | [`@wfs-ts/filter`](packages/filter)           | Makes filters, and requests with them as XML                                |
 | [`@wfs-ts/parser`](packages/parser)           | Parses capabilities, stored queries, exceptions and the counts of an answer |
 | [`@wfs-ts/schema`](packages/schema)           | Reads the fields of feature types and their types                           |
-| [`@wfs-ts/transaction`](packages/transaction) | Writes changes to features as XML. Not tested against a server yet          |
+| [`@wfs-ts/transaction`](packages/transaction) | Writes changes to features as XML                                           |
 | [`@wfs-ts/wfs20`](packages/wfs20)             | Types for WFS 2.0 and FES 2.0                                               |
 
 ```ts
@@ -39,6 +39,7 @@ npm install
 npm run generate    # types from the schemas, then the parser from the types
 npm run check       # generated code, formatting, lint, types, tests and build
 npm run check:live  # asks public servers
+npm run check:transactions  # changes a GeoServer of its own, in Docker
 ```
 
 [AGENTS.md](AGENTS.md) has the conventions. Releases are versioned with [changesets](https://github.com/changesets/changesets).

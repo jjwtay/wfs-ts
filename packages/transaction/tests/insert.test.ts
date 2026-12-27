@@ -127,6 +127,14 @@ describe("insert, with the fields of the schema", () => {
     );
   });
 
+  it("writes a name and a description, which GML gives to every feature, though they are not fields", () => {
+    expect(content({ closed: "x", name: "A", description: "B" }, { fields: fields.slice(3) })).toBe(
+      "<description>B</description><name>A</name><ex:closed>x</ex:closed>",
+    );
+    // A schema can have one of its own.
+    expect(content({ name: "A" }, { fields: fields.slice(1, 2) })).toBe("<ex:name>A</ex:name>");
+  });
+
   it("refuses a property that the type does not have", () => {
     expect(() => insert(feature({ nope: 1 }), { ...TYPE, fields })).toThrow(/nope/);
   });

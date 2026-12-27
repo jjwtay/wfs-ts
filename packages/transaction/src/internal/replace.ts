@@ -10,6 +10,9 @@ import { featureElement } from "./feature-element.js";
  * Puts a feature in the place of another one. What the new one does not have is gone; {@link update}
  * changes only some properties.
  *
+ * GeoServer stores the coordinates as they are written, whatever their system: a point in degrees can end up
+ * with its axes swapped. Use {@link update} there, with `null` for what is to be gone.
+ *
  * @param feature - The new feature, as for {@link insert}.
  * @param predicate - Which feature to replace, mostly `hasId` of `@wfs-ts/filter`.
  * @param options - See {@link FeatureOptions}.
