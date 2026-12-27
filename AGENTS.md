@@ -8,6 +8,7 @@ This repository houses the `@wfs-ts` packages: typed documents, requests and fil
 - **`@wfs-ts/parser`** (`packages/parser`): parses capabilities, stored queries, exceptions and the counts of an answer. Generated core, hand-written API.
 - **`@wfs-ts/request`** (`packages/request`): builds the URLs of requests, and finds the next page. Hand-written.
 - **`@wfs-ts/filter`** (`packages/filter`): makes filters from plain functions and GeoJSON, and writes them and GetFeature as XML. Hand-written, on the generated core of `parser`.
+- **`@wfs-ts/schema`** (`packages/schema`): reads the fields of feature types from DescribeFeatureType. Hand-written.
 
 A package that does nothing yet is `private`. The change that implements it removes that.
 

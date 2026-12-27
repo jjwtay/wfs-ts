@@ -78,13 +78,23 @@ On December 27, 2026, with `xmlez` 0.19, `@gml-ts/parser` 0.9.2, and three live 
 - **Bundle size,** minified and gzipped: 5 kB for comparisons and `filterXml`, and 18 kB with `spatial`, which brings the writer of GML.
 - **Several `ResourceId`** work in `Filter` itself and in `Or`, at MapServer and GeoServer.
 
+### Fields
+
+`check:live` reads the schemas of all types that five servers offer, and compares their fields with the properties of a feature.
+
+- **No schema of GML is needed.** The names of its types tell which are geometries, and the documents stay small.
+- **GeoServer answers with references alone** when the types are of more than one namespace. So `parseFeatureTypes` gives them, and takes several documents.
+- **A set of schemas works too:** those of INSPIRE at deegree are 59 documents with 156 feature types. Nothing was missing, and reading them took 30 ms. Many of their fields are `complex`, and what is in those is not told. That can be added when somebody needs it.
+- **`@xmlez/xsd` is not used.** It reads all of XML Schema, but wants `typescript` as a peer dependency, which is too much for a package for browsers.
+- **GeoMet does not describe all of its types within 30 seconds.** Ask for the ones that you need.
+
 ## Order
 
 1. **Types, parser and request, 0.1.0** (done, not released)**:** `wfs20`, `parser` and `request`.
    - Done when the capabilities of the three servers are read with nothing reported that the schema has, and written back to a document that reads the same; and when the URLs that are built find features on each of them.
 2. **Filters, 0.2.0** (done, not released)**:** `filter`, with comparisons, spatial and temporal operators, logic, and identifiers. Geometries from GeoJSON, in the order of axes that the system has.
    - Done when each kind of operator that a server lists is accepted by it.
-3. **Fields, 0.3.0:** `schema`, so that an application can offer fields to filter by.
+3. **Fields, 0.3.0** (done, not released)**:** `schema`, so that an application can offer fields to filter by.
 4. **Changes, 0.4.0:** `transaction`, if wanted.
 5. **WFS 1.1.0, 0.5.0:** types, and all of the above for it.
 

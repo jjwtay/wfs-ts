@@ -35,6 +35,7 @@ import type { FilterCapabilities } from "@wfs-ts/wfs20";
 import { saxAdapter } from "@xmlez/adapter-sax";
 
 import { checkFilters } from "./check-live/filters.ts";
+import { checkFields, checkTypes } from "./check-live/schema.ts";
 import { type Server, SERVERS } from "./check-live/servers.ts";
 
 const TIMEOUT_MS = 30_000;
@@ -63,6 +64,7 @@ interface Offer {
   readonly getUrl: string;
   readonly postUrl: string;
   readonly filters: FilterCapabilities | undefined;
+  readonly typeNames: readonly string[];
 }
 
 /** Checks that the capabilities are read whole. */
@@ -82,6 +84,7 @@ async function checkCapabilities(url: string, tell: Check): Promise<Offer> {
     getUrl: getUrl ?? url,
     postUrl: postUrl ?? url,
     filters: document.Filter_Capabilities,
+    typeNames: (document.FeatureTypeList?.FeatureType ?? []).map(({ Name }) => Name),
   };
 }
 
@@ -133,8 +136,13 @@ async function checkPages(url: string, query: Query, total: number, tell: Check)
   }
 }
 
-/** Checks that the box finds features, but not all of them. Gives the identifier of one. */
-async function checkBox(url: string, query: Query, total: number, tell: Check): Promise<string> {
+/** Checks that the box finds features, but not all of them. Gives one. */
+async function checkBox(
+  url: string,
+  query: Query,
+  total: number,
+  tell: Check,
+): Promise<{ readonly id: string; readonly properties: readonly string[] }> {
   const { typeName, bbox } = query;
   const box = { typeName, srsName: WGS84, bbox };
   const [xml, hits] = await Promise.all([
@@ -146,7 +154,8 @@ async function checkBox(url: string, query: Query, total: number, tell: Check): 
   if (features.length !== 1 || matched === 0 || matched >= total) {
     tell(`the box has ${matched} of ${total} features, and gave ${features.length}`);
   }
-  return String(features[0]?.id);
+  const { id, properties } = features[0] ?? {};
+  return { id: String(id), properties: Object.keys(properties ?? {}) };
 }
 
 /** How many features fit `filter`. Both ways to send it have to give the same, where both work. */
@@ -177,17 +186,15 @@ async function checkFeatures(offer: Offer, query: Query, tell: Check): Promise<v
     get(describeFeatureTypeUrl(url, { typeNames: [typeName] })),
     get(getFeatureUrl(url, { typeName: "nope" })),
   ]);
-  if (!schema.includes(`name="${typeName.replace(/^.*:/, "")}"`)) {
-    tell(`the schema does not have ${typeName}`);
-  }
   if (parseException(exception, saxAdapter).Exception.length === 0) {
     tell("no exception for a type that does not exist");
   }
   const { matched: total = 0 } = parseResultInfo(hits, saxAdapter);
-  const [id] = await Promise.all([
+  const [{ id, properties }] = await Promise.all([
     checkBox(url, query, total, tell),
     checkPages(url, query, total, tell),
   ]);
+  checkFields(schema, typeName, fields, properties, tell);
   const [, operators = 0] = await Promise.all([
     checkStoredQueries(url, id, tell),
     filters &&
@@ -202,14 +209,15 @@ async function checkFeatures(offer: Offer, query: Query, tell: Check): Promise<v
 }
 
 /** What is wrong with a server. One that does not answer has a problem too. */
-async function problemsOf({ url, query }: Server): Promise<readonly string[]> {
+async function problemsOf({ url, query, manyTypes = false }: Server): Promise<readonly string[]> {
   const problems: string[] = [];
   const tell: Check = (problem) => problems.push(problem);
   try {
     const offer = await checkCapabilities(url, tell);
-    if (query !== undefined) {
-      await checkFeatures(offer, query, tell);
-    }
+    await Promise.all([
+      manyTypes || checkTypes(offer.typeNames, describeFeatureTypeUrl(url), get, tell),
+      query && checkFeatures(offer, query, tell),
+    ]);
   } catch (error) {
     tell(error instanceof Error ? error.message : String(error));
   }

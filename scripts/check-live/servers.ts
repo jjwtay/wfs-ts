@@ -19,6 +19,8 @@ export interface Fields {
 export interface Server {
   readonly name: string;
   readonly url: string;
+  /** Whether it has so many types that it does not describe all of them in time. */
+  readonly manyTypes?: boolean;
   /** Not there when only the capabilities are checked. */
   readonly query?: {
     readonly typeName: string;
@@ -93,5 +95,9 @@ export const SERVERS: readonly Server[] = [
     },
   },
   { name: "deegree, its demo", url: "https://demo.deegree.org/utah-workspace/services/wfs" },
-  { name: "MapServer, GeoMet of Canada", url: "https://geo.weather.gc.ca/geomet" },
+  {
+    name: "MapServer, GeoMet of Canada",
+    url: "https://geo.weather.gc.ca/geomet",
+    manyTypes: true,
+  },
 ];
