@@ -1,4 +1,7 @@
-# wfs-ts
+<h1 align="center">
+  <!-- One image with its own background: a <picture> follows the color scheme of the system, which can differ from the theme of GitHub. -->
+  <img src="docs/public/logo-banner.svg" alt="wfs-ts" height="120">
+</h1>
 
 Typed libraries for the OGC Web Feature Service (WFS): capabilities, requests, filters and answers. A sibling of [wms-ts](https://github.com/jjwtay/wms-ts) and [gml-ts](https://github.com/jjwtay/gml-ts).
 

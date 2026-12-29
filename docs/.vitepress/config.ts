@@ -8,12 +8,21 @@ import { nav, sidebar } from "./navigation.ts";
 /** The site is served from `https://<owner>.github.io/wfs-ts/`; set DOCS_BASE to serve it elsewhere. */
 const base = process.env["DOCS_BASE"] ?? "/wfs-ts/";
 
+/** The published site. Link previews need the absolute URL of their image. */
+const SITE = "https://jjwtay.github.io/wfs-ts/";
+
 export default defineConfig({
   title: "wfs-ts",
   titleTemplate: ":title · wfs-ts",
   description:
     "OGC Web Feature Service (WFS) 2.0 for TypeScript: requests, filters, capabilities, fields and changes.",
   base,
+  head: [
+    // `base` is not added to the links in `head`.
+    ["link", { rel: "icon", type: "image/svg+xml", href: `${base}logo.svg` }],
+    ["meta", { property: "og:image", content: `${SITE}social.png` }],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
+  ],
   cleanUrls: true,
   // The guide runs the sources of the packages, so it needs no build.
   vite: {
@@ -43,6 +52,9 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    // Switched by the theme of the site itself, not that of the system.
+    logo: { light: "/logo-wordmark.svg", dark: "/logo-wordmark-dark.svg", alt: "wfs-ts" },
+    siteTitle: false,
     nav,
     sidebar,
     outline: { level: [2, 3] },

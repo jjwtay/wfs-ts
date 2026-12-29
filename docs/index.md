@@ -5,6 +5,9 @@ hero:
   name: wfs-ts
   text: Web Feature Services for TypeScript
   tagline: Ask an OGC WFS 2.0 server for features, filter them, and change them, with types for everything.
+  image:
+    src: /logo.svg
+    alt: The logo of wfs-ts, a folded map in the shape of a W, with a line and a point on it
   actions:
     - theme: brand
       text: Get started
