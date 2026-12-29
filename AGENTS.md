@@ -52,6 +52,7 @@ The site in `docs/` (VitePress) is published to GitHub Pages by `.github/workflo
 
 - **The API Reference Is Generated** from the doc comments into `docs/api/`, with a page for each package. An export without one fails `npm run docs:api`. A new package is added to `docs/scripts/api/packages.ts`.
 - **Package Pages Are READMEs:** `docs/packages/*.md` include them. Guides are in `docs/guide/`.
+- **Logos Are in `docs/public/`.** The README uses `logo-banner.svg`, which has its own background, and not a `<picture>` with `prefers-color-scheme`: that follows the system, which can differ from the theme of GitHub.
 - **The Page About Filters** shows the XML that `@wfs-ts/filter` makes from the code in `docs/guide/filter-samples.ts`.
 
 ## Strict Test-Driven Development (TDD) Workflow
