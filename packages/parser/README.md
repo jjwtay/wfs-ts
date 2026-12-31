@@ -29,6 +29,20 @@ findOperation(capabilities, "GetFeature"); // { getUrl, postUrl, formats }
 
 An element that WFS does not have, or a value that cannot be read, is left out. `onReport` is told of each. With `errors: "throw"`, the first value that cannot be read throws instead.
 
+## What is filled in
+
+A document can lack something that WFS requires. When the rest can be read without it, it is filled in and the rest is kept. `onReport` is told, with the reason `defaultUsed`:
+
+| Missing                                                                                          | Filled in          |
+| ------------------------------------------------------------------------------------------------ | ------------------ |
+| `ServiceType`, `ProviderName` or `ServiceContact`                                                | An empty one       |
+| `Conformance`, `GeometryOperands`, `SpatialOperators`, `TemporalOperands` or `TemporalOperators` | An empty list      |
+| `Returns` of a function, `Type` of an argument, or the `type` of a parameter of a stored query   | An empty text      |
+| `exceptionCode` of an exception                                                                  | `NoApplicableCode` |
+| `TransactionSummary`                                                                             | One without counts |
+
+So an empty list of operators can mean that the server does not say which it has. With `errors: "throw"`, nothing is filled in. `buildCapabilities` writes what was filled in, which is not always valid by the schema.
+
 ## Errors of the server
 
 A server can answer any request with an exception, and the HTTP status is not the same for all of them. So the functions throw a `ServerExceptionError` for one, with what the server says. `parseCapabilities` throws an `UnsupportedVersionError` for another version of WFS.

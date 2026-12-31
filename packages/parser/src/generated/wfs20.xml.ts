@@ -970,6 +970,42 @@ function neededOne<T>(
   throw result.error;
 }
 
+function orDefault<T>(
+  read: (options: Reading) => T,
+  path: string,
+  name: string,
+  value: T,
+  options: Reading,
+): T {
+  if (!options.recovers) {
+    return read(options);
+  }
+  const result = attempt(read, options);
+  if ("value" in result) {
+    return result.value;
+  }
+  reportError("defaultUsed", result.error, path, name, options);
+  return value;
+}
+
+function orFilled<T>(
+  read: (options: Reading) => T,
+  path: string,
+  name: string,
+  value: () => T,
+  options: Reading,
+): T {
+  if (!options.recovers) {
+    return read(options);
+  }
+  const result = attempt(read, options);
+  if ("value" in result) {
+    return result.value;
+  }
+  reportError("defaultUsed", result.error, path, name, options);
+  return value();
+}
+
 function firstReadable<T>(
   found: readonly Child[],
   path: string,
@@ -2306,7 +2342,7 @@ function readArgumentType(
   }
   const v0 = required(attribute(element, "name", path, scalarString, options, true), path + "/@name");
   const v1 = one(children, path, N58, readMetadataType, options);
-  const v2 = required(one(children, path, N59, scalarElement(scalarString), options, true), path + "/Type");
+  const v2 = orDefault((options) => required(one(children, path, N59, scalarElement(scalarString), options, true), path + "/Type"), path + "/Type", N59, "", options);
   return defined({
     name: v0,
     Metadata: v1,
@@ -2385,7 +2421,7 @@ function readAvailableFunctionType(
   }
   const v0 = required(attribute(element, "name", path, scalarString, options, true), path + "/@name");
   const v1 = one(children, path, N58, readMetadataType, options);
-  const v2 = required(one(children, path, N60, scalarElement(scalarString), options, true), path + "/Returns");
+  const v2 = orDefault((options) => required(one(children, path, N60, scalarElement(scalarString), options, true), path + "/Returns"), path + "/Returns", N60, "", options);
   const v3 = one(children, path, N61, readArgumentsType, options);
   return defined({
     name: v0,
@@ -3969,7 +4005,7 @@ function readException(
   if (options.onReport !== undefined) {
     reportUnread(element, children, path, scope, [N98], ["exceptionCode", "locator"], false, options);
   }
-  const v0 = required(attribute(element, "exceptionCode", path, scalarString, options, true), path + "/@exceptionCode");
+  const v0 = orDefault((options) => required(attribute(element, "exceptionCode", path, scalarString, options, true), path + "/@exceptionCode"), path + "/@exceptionCode", "exceptionCode", "NoApplicableCode", options);
   const v1 = attribute(element, "locator", path, scalarString, options);
   const v2 = many(children, path, N98, scalarElement(scalarString), options);
   return defined({
@@ -4039,7 +4075,7 @@ function readExceptionType(
   if (options.onReport !== undefined) {
     reportUnread(element, children, path, scope, [N98], ["exceptionCode", "locator"], false, options);
   }
-  const v0 = required(attribute(element, "exceptionCode", path, scalarString, options, true), path + "/@exceptionCode");
+  const v0 = orDefault((options) => required(attribute(element, "exceptionCode", path, scalarString, options, true), path + "/@exceptionCode"), path + "/@exceptionCode", "exceptionCode", "NoApplicableCode", options);
   const v1 = attribute(element, "locator", path, scalarString, options);
   const v2 = many(children, path, N98, scalarElement(scalarString), options);
   return defined({
@@ -4632,7 +4668,7 @@ function readFilterCapabilities(
   if (options.onReport !== undefined) {
     reportUnread(element, children, path, scope, [N116, N117, N118, N119, N120, N121, N122], [], false, options);
   }
-  const v1 = required(one(children, path, N116, readConformanceType, options, true), path + "/Conformance");
+  const v1 = orFilled<$wfs20.ConformanceType>((options) => required(one(children, path, N116, readConformanceType, options, true), path + "/Conformance"), path + "/Conformance", N116, () => ({ Constraint: [] }), options);
   const v2 = one(children, path, N117, readIdCapabilitiesType, options);
   const v3 = one(children, path, N118, readScalarCapabilitiesType, options);
   const v4 = one(children, path, N119, readSpatialCapabilitiesType, options);
@@ -7433,7 +7469,7 @@ function readParameterExpressionType(
     reportUnread(element, children, path, scope, [N108, N109, N58], ["name", "type"], false, options);
   }
   const v0 = required(attribute(element, "name", path, scalarString, options, true), path + "/@name");
-  const v1 = required(attribute(element, "type", path, scalarString, options, true), path + "/@type");
+  const v1 = orDefault((options) => required(attribute(element, "type", path, scalarString, options, true), path + "/@type"), path + "/@type", "type", "", options);
   const v2 = many(children, path, N108, readTitleElement, options);
   const v3 = many(children, path, N109, readAbstractElement, options);
   const v4 = many(children, path, N58, readMetadataType, options);
@@ -8881,7 +8917,7 @@ function readServiceIdentification(
   const v0 = many(children, path, N75, readLanguageStringType, options);
   const v1 = many(children, path, N76, readLanguageStringType, options);
   const v2 = many(children, path, N77, readKeywordsType, options);
-  const v4 = required(one(children, path, N174, readCodeType, options, true), path + "/ServiceType");
+  const v4 = orFilled<$wfs20.CodeType>((options) => required(one(children, path, N174, readCodeType, options, true), path + "/ServiceType"), path + "/ServiceType", N174, () => ({ value: "" }), options);
   const v5 = many(children, path, N175, scalarElement(scalarString), options);
   const v6 = many(children, path, N176, scalarElement(scalarString), options);
   const v7 = one(children, path, N177, scalarElement(scalarString), options);
@@ -8947,9 +8983,9 @@ function readServiceProvider(
   if (options.onReport !== undefined) {
     reportUnread(element, children, path, scope, [N179, N180, N181], [], false, options);
   }
-  const v1 = required(one(children, path, N179, scalarElement(scalarString), options, true), path + "/ProviderName");
+  const v1 = orDefault((options) => required(one(children, path, N179, scalarElement(scalarString), options, true), path + "/ProviderName"), path + "/ProviderName", N179, "", options);
   const v2 = one(children, path, N180, byXsiType<$wfs20.OnlineResourceTypeDefault | $wfs20.RequestMethodTypeTyped>(readOnlineResourceTypeDefault, { [N69]: readOnlineResourceTypeDefault, [N70]: readRequestMethodTypeTyped }), options);
-  const v3 = required(one(children, path, N181, readResponsiblePartySubsetType, options, true), path + "/ServiceContact");
+  const v3 = orFilled<$wfs20.ResponsiblePartySubsetType>((options) => required(one(children, path, N181, readResponsiblePartySubsetType, options, true), path + "/ServiceContact"), path + "/ServiceContact", N181, () => ({}), options);
   return defined({
     kind: "ServiceProvider",
     ProviderName: v1,
@@ -9213,8 +9249,8 @@ function readSpatialCapabilitiesType(
   if (options.onReport !== undefined) {
     reportUnread(element, children, path, scope, [N186, N187], [], false, options);
   }
-  const v0 = required(one(children, path, N186, readGeometryOperandsType, options, true), path + "/GeometryOperands");
-  const v1 = required(one(children, path, N187, readSpatialOperatorsType, options, true), path + "/SpatialOperators");
+  const v0 = orFilled<$wfs20.GeometryOperandsType>((options) => required(one(children, path, N186, readGeometryOperandsType, options, true), path + "/GeometryOperands"), path + "/GeometryOperands", N186, () => ({ GeometryOperand: [] }), options);
+  const v1 = orFilled<$wfs20.SpatialOperatorsType>((options) => required(one(children, path, N187, readSpatialOperatorsType, options, true), path + "/SpatialOperators"), path + "/SpatialOperators", N187, () => ({ SpatialOperator: [] }), options);
   return {
     GeometryOperands: v0,
     SpatialOperators: v1,
@@ -9523,8 +9559,8 @@ function readTemporalCapabilitiesType(
   if (options.onReport !== undefined) {
     reportUnread(element, children, path, scope, [N194, N195], [], false, options);
   }
-  const v0 = required(one(children, path, N194, readTemporalOperandsType, options, true), path + "/TemporalOperands");
-  const v1 = required(one(children, path, N195, readTemporalOperatorsType, options, true), path + "/TemporalOperators");
+  const v0 = orFilled<$wfs20.TemporalOperandsType>((options) => required(one(children, path, N194, readTemporalOperandsType, options, true), path + "/TemporalOperands"), path + "/TemporalOperands", N194, () => ({ TemporalOperand: [] }), options);
+  const v1 = orFilled<$wfs20.TemporalOperatorsType>((options) => required(one(children, path, N195, readTemporalOperatorsType, options, true), path + "/TemporalOperators"), path + "/TemporalOperators", N195, () => ({ TemporalOperator: [] }), options);
   return {
     TemporalOperands: v0,
     TemporalOperators: v1,
@@ -9905,7 +9941,7 @@ function readTransactionResponse(
     reportUnread(element, children, path, scope, [N203, N204, N205, N206], ["version"], false, options);
   }
   const v0 = required(attribute(element, "version", path, scalarString, options, true), path + "/@version");
-  const v1 = required(one(children, path, N203, readTransactionSummaryType, options, true), path + "/TransactionSummary");
+  const v1 = orFilled<$wfs20.TransactionSummaryType>((options) => required(one(children, path, N203, readTransactionSummaryType, options, true), path + "/TransactionSummary"), path + "/TransactionSummary", N203, () => ({}), options);
   const v2 = one(children, path, N204, readActionResultsType, options);
   const v3 = one(children, path, N205, readActionResultsType, options);
   const v4 = one(children, path, N206, readActionResultsType, options);

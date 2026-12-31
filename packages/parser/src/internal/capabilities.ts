@@ -52,6 +52,9 @@ export function parseCapabilities(
 /**
  * Writes capabilities as XML, with the elements of WFS in the default namespace.
  *
+ * What {@link parseCapabilities} filled in is written too. An empty `Conformance`, for example, can
+ * be read again, but is not valid by the schema.
+ *
  * @param capabilities - The `<WFS_Capabilities>` root element, typed by `@wfs-ts/wfs20`.
  * @param adapter - Serializes the XML, such as `domParserAdapter` from `@xmlez/adapter-domparser`.
  * @returns The XML, without an XML declaration.

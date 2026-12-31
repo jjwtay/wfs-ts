@@ -8,6 +8,12 @@ export interface ParseOptions {
    * `onReport` and reads on. `"throw"` throws an `XmlDataError` at the first error, and the whole
    * document is lost.
    *
+   * Some of what WFS requires is filled in with `"report"` when it is missing, since the rest can be
+   * read without it: the name and the contact of a provider, the type of a service, the conformance,
+   * operands and operators of filters, the types of functions and their arguments, the type of a
+   * parameter of a stored query, the code of an exception, and the summary of a transaction. It is
+   * empty then, or `"NoApplicableCode"` for the code, and `onReport` gets the reason `"defaultUsed"`.
+   *
    * With either, an element that WFS does not have is left out, and a document that is not XML, or
    * lacks something that its root element needs, throws.
    *
