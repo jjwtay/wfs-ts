@@ -1,5 +1,5 @@
 import type { WFSCapabilities } from "@wfs-ts/wfs20";
-import { getAttributes, getTagName, type XmlAdapter, type XmlDocument } from "@xmlez/adapter";
+import { getAttributes, getTagName, XmlDataError, type XmlAdapter, type XmlDocument } from "@xmlez/adapter";
 
 import { buildWFSCapabilities, parseWFSCapabilities } from "../generated/wfs20.xml.js";
 import type { ParseOptions } from "../types.js";
@@ -46,7 +46,23 @@ export function parseCapabilities(
 ): WFSCapabilities {
   const { document, parsed } = answerAdapter(xml, adapter);
   checkVersion(document);
-  return parseWFSCapabilities(xml, parsed, readOptions(options));
+  const capabilities = parseWFSCapabilities(xml, parsed, readOptions(options));
+  const provider = capabilities.ServiceProvider;
+  if (provider !== undefined && provider.ServiceContact === undefined) {
+    const error = new XmlDataError(
+      "/WFS_Capabilities/ServiceProvider/ServiceContact",
+      "missing required value",
+    );
+    if (options?.errors === "throw") throw error;
+    options?.onReport?.({
+      reason: "invalid",
+      path: "/WFS_Capabilities/ServiceProvider",
+      name: "{http://www.opengis.net/ows/1.1}ServiceProvider",
+      message: error.message,
+      error,
+    });
+  }
+  return capabilities;
 }
 
 /**

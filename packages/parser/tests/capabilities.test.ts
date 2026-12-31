@@ -45,6 +45,20 @@ describe("parseCapabilities", () => {
     expect(() => parseCapabilities(xml, adapter, { errors: "throw" })).toThrow(XmlDataError);
   });
 
+  it("keeps a provider name when ServiceContact is missing", () => {
+    const xml = capabilities().replace(
+      "  <ows:OperationsMetadata>",
+      "  <ows:ServiceProvider><ows:ProviderName>The city</ows:ProviderName></ows:ServiceProvider>\n  <ows:OperationsMetadata>",
+    );
+    const reports: XmlReadReport[] = [];
+    const document = parseCapabilities(xml, adapter, { onReport: (report) => reports.push(report) });
+    expect(document.ServiceProvider?.ProviderName).toBe("The city");
+    expect(reports).toEqual(expect.arrayContaining([
+      expect.objectContaining({ path: "/WFS_Capabilities/ServiceProvider", message: expect.stringContaining("ServiceContact") }),
+    ]));
+    expect(() => parseCapabilities(xml, adapter, { errors: "throw" })).toThrow("ServiceContact: missing required value");
+  });
+
   it("refuses another version, and names it", () => {
     const old = `<WFS_Capabilities xmlns="http://www.opengis.net/wfs" version="1.1.0"/>`;
     const run = () => parseCapabilities(old, adapter);
