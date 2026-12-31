@@ -45,6 +45,19 @@ describe("parseCapabilities", () => {
     expect(() => parseCapabilities(xml, adapter, { errors: "throw" })).toThrow(XmlDataError);
   });
 
+  it("counts elements by name in the path of a report, also where kinds are mixed", () => {
+    const values = `<ows:Value>1</ows:Value><ows:Range/><ows:Value>2</ows:Value><ows:Range ex:extra="1"/>`;
+    const paths: string[] = [];
+    parseCapabilities(
+      capabilities(
+        `<ows:Constraint name="X"><ows:AllowedValues>${values}</ows:AllowedValues></ows:Constraint>`,
+      ),
+      adapter,
+      { onReport: ({ path }) => paths.push(path) },
+    );
+    expect(paths).toEqual([expect.stringMatching(/\/AllowedValues\/Range\[1\]\/@/)]);
+  });
+
   it("refuses another version, and names it", () => {
     const old = `<WFS_Capabilities xmlns="http://www.opengis.net/wfs" version="1.1.0"/>`;
     const run = () => parseCapabilities(old, adapter);
