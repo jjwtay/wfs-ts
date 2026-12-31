@@ -1,5 +1,12 @@
 # @wfs-ts/schema
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [485c696]
+  - @wfs-ts/parser@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

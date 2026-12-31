@@ -1,6 +1,6 @@
 {
   "name": "@wfs-ts/parser",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Parses and builds the documents of OGC WFS 2.0: capabilities, stored queries, exceptions, and the counts of an answer.",
   "keywords": [
     "ogc",
@@ -40,7 +40,7 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@wfs-ts/wfs20": "0.1.1",
+    "@wfs-ts/wfs20": "0.1.2",
     "@xmlez/adapter": ">=0.19.0 <1.0.0"
   },
   "engines": {
