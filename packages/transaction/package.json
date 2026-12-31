@@ -1,6 +1,6 @@
 {
   "name": "@wfs-ts/transaction",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Writes the changes to the features of an OGC WFS 2.0 as XML, from GeoJSON and plain functions.",
   "keywords": [
     "geojson",
@@ -42,11 +42,11 @@
   },
   "dependencies": {
     "@types/geojson": "^7946.0.16",
-    "@wfs-ts/filter": "0.1.0",
-    "@wfs-ts/parser": "0.1.0",
-    "@wfs-ts/request": "0.1.0",
-    "@wfs-ts/schema": "0.1.0",
-    "@wfs-ts/wfs20": "0.1.0",
+    "@wfs-ts/filter": "0.1.1",
+    "@wfs-ts/parser": "0.1.1",
+    "@wfs-ts/request": "0.1.1",
+    "@wfs-ts/schema": "0.1.1",
+    "@wfs-ts/wfs20": "0.1.1",
     "@xmlez/adapter": ">=0.19.0 <1.0.0"
   },
   "peerDependencies": {

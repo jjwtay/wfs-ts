@@ -1,6 +1,6 @@
 {
   "name": "@wfs-ts/request",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Builds the URLs of WFS requests: GetFeature, DescribeFeatureType, stored queries and more.",
   "keywords": [
     "getfeature",
