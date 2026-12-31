@@ -121,6 +121,11 @@ Made on December 27, 2026:
 - **Changes to data are wanted, and are written before there is a server to test them on.** They were marked as not tested until then.
 - **WFS 1.1.0 is left out for now.** MapServer and GeoServer answer it, but have 2.0 too.
 
+Made on December 31, 2026:
+
+- **What a document lacks is filled in when the rest can be read without it,** and reported. Otherwise one missing element takes all that is around it along, such as every operator with `Conformance`. The types stay as the schema has them, so users have nothing to change. `xmlDefaults` of `xmlez` 0.22 does it, for the 13 cases in `scripts/generate/damaged-documents.ts`.
+- **What the rest is about is not filled in,** such as the name of a feature type or an operator, or a corner of a box. The whole is left out, and reported.
+
 Open:
 
 - [ ] **Test `transaction` with a second server,** such as deegree in a local container. Never a public one.

@@ -22,10 +22,11 @@ function schemaLoader(root: string): (location: string) => Promise<string> {
 
 /** The types module of `target`. Throws when its schema has a warning that is not known. */
 export async function generateTypesModule(target: GenerateTarget, root: string): Promise<string> {
-  const { schema, knownWarnings } = target;
+  const { schema, knownWarnings, xmlDefaults } = target;
   const { code, diagnostics } = await generateTypesFromXsd(schema, {
     adapter: fastXmlParserAdapter,
     load: schemaLoader(root),
+    xmlDefaults,
   });
   checkWarnings(schema, diagnostics, knownWarnings);
   return code;

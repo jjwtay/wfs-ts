@@ -840,7 +840,10 @@ export interface CreateStoredQueryType extends BaseRequestType {
 export interface ParameterExpressionType {
   /** @xmlAttribute */
   readonly name: string;
-  /** @xmlAttribute */
+  /**
+   * @xmlAttribute
+   * @xmlDefault ""
+   */
   readonly type: string;
   readonly Title?: readonly TitleElement[];
   readonly Abstract?: readonly AbstractElement[];
@@ -1134,6 +1137,7 @@ export interface TransactionResponse extends TransactionResponseType {
 export interface TransactionResponseType {
   /** @xmlAttribute */
   readonly version: VersionStringType;
+  /** @xmlDefault {} */
   readonly TransactionSummary: TransactionSummaryType;
   readonly InsertResults?: ActionResultsType;
   readonly UpdateResults?: ActionResultsType;
@@ -1480,6 +1484,7 @@ export interface ExceptionType {
    * A code representing the type of this exception, which shall be selected from a set of exceptionCode values specified for the specific service operation and server.
    *
    * @xmlAttribute
+   * @xmlDefault "NoApplicableCode"
    */
   readonly exceptionCode: string;
   /**
@@ -2558,7 +2563,11 @@ export interface AcceptFormatsType {
 export interface ServiceIdentification extends DescriptionType {
   /** @xmlKind */
   readonly kind: "ServiceIdentification";
-  /** A service type name from a registry of services. For example, the values of the codeSpace URI and name and code string may be "OGC" and "catalogue." This type name is normally used for machine-to-machine communication. */
+  /**
+   * A service type name from a registry of services. For example, the values of the codeSpace URI and name and code string may be "OGC" and "catalogue." This type name is normally used for machine-to-machine communication.
+   *
+   * @xmlDefault {"value":""}
+   */
   readonly ServiceType: CodeType;
   /**
    * Unordered list of one or more versions of this service type implemented by this server. This information is not adequate for version negotiation, and shall not be used for that purpose.
@@ -2583,11 +2592,19 @@ export interface ServiceIdentification extends DescriptionType {
 export interface ServiceProvider {
   /** @xmlKind */
   readonly kind: "ServiceProvider";
-  /** A unique identifier for the service provider organization. */
+  /**
+   * A unique identifier for the service provider organization.
+   *
+   * @xmlDefault ""
+   */
   readonly ProviderName: string;
   /** Reference to the most relevant web site of the service provider. */
   readonly ProviderSite?: OnlineResourceTypeDefault | RequestMethodTypeTyped;
-  /** Information for contacting the service provider. The OnlineResource element within this ServiceContact element should not be used to reference a web site of the service provider. */
+  /**
+   * Information for contacting the service provider. The OnlineResource element within this ServiceContact element should not be used to reference a web site of the service provider.
+   *
+   * @xmlDefault {}
+   */
   readonly ServiceContact: ResponsiblePartySubsetType;
 }
 
@@ -3319,6 +3336,7 @@ export interface LiteralType {
 export interface FilterCapabilities {
   /** @xmlKind */
   readonly kind: "Filter_Capabilities";
+  /** @xmlDefault {"Constraint":[]} */
   readonly Conformance: ConformanceType;
   readonly Id_Capabilities?: IdCapabilitiesType;
   readonly Scalar_Capabilities?: ScalarCapabilitiesType;
@@ -3387,6 +3405,7 @@ export interface AvailableFunctionType {
   readonly name: string;
   /** @xmlNamespace http://www.opengis.net/ows/1.1 ows */
   readonly Metadata?: MetadataType;
+  /** @xmlDefault "" */
   readonly Returns: string;
   readonly Arguments?: ArgumentsType;
 }
@@ -3402,13 +3421,18 @@ export interface ArgumentType {
   /** @xmlAttribute */
   readonly name: string;
   readonly Metadata?: MetadataType;
-  /** @xmlNamespace http://www.opengis.net/fes/2.0 fes */
+  /**
+   * @xmlNamespace http://www.opengis.net/fes/2.0 fes
+   * @xmlDefault ""
+   */
   readonly Type: string;
 }
 
 /** @xmlNamespace http://www.opengis.net/fes/2.0 fes */
 export interface SpatialCapabilitiesType {
+  /** @xmlDefault {"GeometryOperand":[]} */
   readonly GeometryOperands: GeometryOperandsType;
+  /** @xmlDefault {"SpatialOperator":[]} */
   readonly SpatialOperators: SpatialOperatorsType;
 }
 
@@ -3440,7 +3464,9 @@ export type SpatialOperatorNameType = string;
 
 /** @xmlNamespace http://www.opengis.net/fes/2.0 fes */
 export interface TemporalCapabilitiesType {
+  /** @xmlDefault {"TemporalOperand":[]} */
   readonly TemporalOperands: TemporalOperandsType;
+  /** @xmlDefault {"TemporalOperator":[]} */
   readonly TemporalOperators: TemporalOperatorsType;
 }
 
